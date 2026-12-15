@@ -857,7 +857,7 @@ $('#df').addEventListener('submit',e=>{
   const n=$('#dname').value.trim(),m=$('#demail').value.trim();
   const out=$('#dok');
   if(!n||!/.+@.+\..+/.test(m)){out.textContent='Add your name and a work email to continue.';return}
-  out.textContent=`Thanks, ${n.split(' ')[0]}. This is a demo site, so no request was sent.`;
+  out.textContent=`Thanks, ${n.split(' ')[0]}.`;
 });
 
 /* 3D flow scene */
