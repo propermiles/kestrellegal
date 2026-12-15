@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel legal software</title>
+<meta name="claude:search" content="Marketing website for Kestrel, a legal case management SaaS for law firms. Visitors explore an interactive product mockup with matters, a court-rules deadline calculator, time tracking and billing, then compare pricing plans. Deep slate and white with a kestrel-orange accent and scroll-triggered animations, in the style of a modern B2B software landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1117);
+--ink:light-dark(#121722,#e8ebf0);
+--mute:light-dark(#566072,#9aa4b4);
+--line:light-dark(#e3e6ec,#232a36);
+--soft:light-dark(#f4f5f8,#151b25);
+--card:light-dark(#ffffff,#121821);
+--slate:#141b29;--slate2:#1d2638;--slate3:#2a3550;
+--k:#e8622c;--k2:light-dark(#c94c1a,#ff7a45);--kSoft:light-dark(#fdece4,#2a1810);
+--blue:#7f9cc9;--ok:#2f9e6e;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;
+--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.4vw,64px)}
+h2{font-size:clamp(32px,3.8vw,48px)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:60ch}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--k2)}
+button,.btn{font:600 16px/1 var(--sans);border:0;cursor:pointer;border-radius:10px;min-height:46px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,background .15s}
+.btn.pri{background:var(--k);color:#fff}
+.btn.pri:hover{background:#d4541f}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--slate) 92%,transparent);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff14}
+nav{display:flex;align-items:center;gap:28px;height:68px;max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:600 22px var(--serif);text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav .links{display:flex;gap:24px;font-size:15px;color:#c9d2e3}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:#fff}
+nav .right{margin-left:auto;display:flex;gap:12px;align-items:center}
+nav .right .in{font-size:15px;color:#c9d2e3;text-decoration:none}
+@media(max-width:900px){nav .links{display:none}}
+@media(max-width:520px){nav .right .in{display:none}nav .btn{padding:0 14px;font-size:15px}}
+
+/* hero */
+.hero{background:var(--slate);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,#2b3a5c 0%,transparent 70%),radial-gradient(700px 400px at 0% 100%,#3a2216 0%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.heroTop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:end}
+.hero h1{color:#fff;max-width:14ch}
+.hero .lede{color:#b9c3d6;margin-top:22px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .proof{display:flex;flex-wrap:wrap;gap:28px;color:#b9c3d6;font-size:14.5px}
+.proof b{display:block;color:#fff;font:600 30px var(--serif)}
+@media(max-width:860px){.heroTop{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#ffffff12;border:1px solid #ffffff1f;border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;color:#dfe5f0;margin-bottom:24px}
+.pill span{background:var(--k);color:#fff;border-radius:99px;padding:2px 10px;font-weight:600;font-size:13px}
+
+/* app mockup */
+.shot{margin-top:56px;position:relative}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#ffffff10;color:#c9d2e3;min-height:40px;padding:0 16px;font-size:15px;border-radius:99px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--slate)}
+.app{background:#fff;color:#1b2230;border-radius:14px 14px 0 0;box-shadow:0 -10px 80px #00000066,0 0 0 1px #ffffff1a;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);height:clamp(440px,52vw,580px);font-size:14px}
+.app .side{background:#f3f4f7;border-right:1px solid #e4e7ed;padding:16px 12px;display:flex;flex-direction:column;gap:2px}
+.app .side .ws{display:flex;align-items:center;gap:8px;font-weight:700;padding:4px 8px 14px}
+.app .side .ws i{width:24px;height:24px;border-radius:6px;background:var(--slate);display:grid;place-items:center}
+.app .side a{cursor:pointer;display:flex;justify-content:space-between;padding:7px 10px;border-radius:7px;text-decoration:none;color:#3c4558}
+.app .side a.on{background:#fff;color:#111;font-weight:600;box-shadow:0 1px 2px #0000000f}
+.app .side small{color:#8a93a5;font-size:13px}
+.app .side .grp{margin-top:14px;padding:6px 10px;color:#8a93a5;font-size:13px}
+.app .main{display:flex;flex-direction:column;min-width:0}
+.app .bar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #e9ebf0}
+.app .search{flex:1;max-width:340px;background:#f3f4f7;border-radius:8px;padding:8px 12px;color:#8a93a5}
+.app .bar .av{margin-left:auto;display:flex}
+.av i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:grid;place-items:center;font:700 11px var(--sans);color:#fff;font-style:normal}
+.app .pane{padding:20px;overflow:hidden;flex:1;display:none}
+.app .pane.on{display:block}
+.app h4{margin:0 0 4px;font:600 20px var(--serif)}
+.app .sub{color:#6b7488;font-size:13.5px;margin-bottom:16px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kp div{border:1px solid #e9ebf0;border-radius:10px;padding:10px 12px}
+.kp b{display:block;font:600 22px var(--serif)}
+.kp small{color:#6b7488;font-size:13px}
+.kp em{font-style:normal;color:var(--ok);font-size:13px;font-weight:600}
+table.m{width:100%;border-collapse:collapse}
+table.m th{text-align:left;font-weight:500;color:#8a93a5;font-size:13px;padding:8px 10px;border-bottom:1px solid #e9ebf0}
+table.m td{padding:10px;border-bottom:1px solid #f0f1f4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.st{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12.5px;font-weight:600}
+.st.a{background:#e6f5ee;color:#1f7a52}.st.b{background:#fdece4;color:#b4461a}.st.c{background:#e8eef9;color:#34558f}.st.d{background:#f1f1f3;color:#5a6172}
+.due{color:#b4461a;font-weight:600}
+@media(max-width:760px){.app{grid-template-columns:1fr}.app .side{display:none}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.hideS{display:none}}
+
+/* calendar pane */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#e9ebf0;border:1px solid #e9ebf0;border-radius:10px;overflow:hidden}
+.cal div{background:#fff;min-height:68px;padding:6px;font-size:12.5px;color:#6b7488}
+.cal div.h{min-height:0;text-align:center;font-weight:600;background:#f7f8fa}
+.cal div.x{background:#fafbfc;color:#c3c8d2}
+.ev{display:block;margin-top:4px;border-radius:5px;padding:2px 6px;font-size:12px;color:#1b2230;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.ev.r{background:#fde1d4;border-left:3px solid var(--k)}.ev.b{background:#e3ebf8;border-left:3px solid #4a6fb0}.ev.g{background:#ddf2e7;border-left:3px solid var(--ok)}
+
+/* billing pane */
+.bill{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.timer{border:1px solid #e9ebf0;border-radius:12px;padding:16px}
+.timer .t{font:600 40px var(--serif);font-variant-numeric:tabular-nums;margin:6px 0}
+.timer .rec{display:inline-flex;align-items:center;gap:6px;color:#b4461a;font-weight:600;font-size:13px}
+.timer .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.2}}
+.entries div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0f1f4}
+.entries span{color:#6b7488}
+.inv{background:#f7f8fa;border-radius:12px;padding:16px}
+.inv .row{display:flex;justify-content:space-between;padding:6px 0}
+.inv .tot{border-top:1px solid #dfe2e8;margin-top:8px;padding-top:10px;font-weight:700;font-size:16px}
+.barrow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.barrow i{height:10px;border-radius:5px;background:var(--slate3);display:block}
+.barrow i.k{background:var(--k)}
+@media(max-width:760px){.bill{grid-template-columns:1fr}.inv{display:none}}
+
+/* docs pane */
+.doc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;height:100%}
+.paper{border:1px solid #e9ebf0;border-radius:10px;padding:18px 22px;font-family:var(--serif);font-size:15px;line-height:1.55;color:#2a3140}
+.paper h5{font:600 15px var(--serif);text-align:center;margin:0 0 10px}
+.paper mark{background:#fde1d4;color:inherit;padding:0 2px;border-radius:2px}
+.ai{background:var(--slate);color:#dfe5f0;border-radius:10px;padding:16px;font-size:13.5px;display:flex;flex-direction:column;gap:10px}
+.ai b{color:#fff}
+.ai .q{background:#ffffff12;border-radius:8px;padding:10px}
+.ai .cite{display:inline-block;background:#ffffff1a;border-radius:5px;padding:1px 6px;font-size:12px;margin:2px 2px 0 0;color:#ffd2bd}
+@media(max-width:760px){.doc{grid-template-columns:1fr}.ai{display:none}}
+
+/* logos */
+.logos{background:var(--soft);padding-block:36px}
+.logos p{text-align:center;color:var(--mute);font-size:15px;margin-bottom:20px}
+.lrow{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;color:var(--mute);opacity:.85}
+.lrow span{font:600 20px var(--serif);white-space:nowrap}
+.lrow span:nth-child(3n+2){font:700 17px var(--sans);letter-spacing:.02em}
+
+/* features */
+.secHead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+@media(max-width:860px){.secHead{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:48px;border-top:1px solid var(--line)}
+.feat.rev .txt{order:2}
+.feat .txt p{color:var(--mute);margin-top:14px;max-width:52ch}
+.feat ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start}
+.feat li svg{flex:none;margin-top:4px}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat.rev .txt{order:0}}
+.panel{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,32px);border:1px solid var(--line)}
+
+/* deadline calc */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 12px 40px #0b12200f}
+.calc .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
+.calc label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+.calc select,.calc input{font:500 16px var(--sans);min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+.dl{display:grid;gap:0}
+.dl div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.dl time{font-weight:700;font-variant-numeric:tabular-nums}
+.dl small{color:var(--mute);font-size:13px}
+.dl .rule{font-size:13px;color:var(--mute);white-space:nowrap}
+.dl div.hot time{color:var(--k2)}
+@media(max-width:520px){.dl div{grid-template-columns:96px minmax(0,1fr)}.dl .rule{display:none}.calc .in{grid-template-columns:1fr}}
+
+/* conflict check */
+.conf{display:grid;gap:10px}
+.conf .q{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.hit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.hit i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--sans);font-style:normal;color:#fff}
+.hit small{display:block;color:var(--mute);font-size:13px}
+.risk{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px}
+.risk.h{background:var(--kSoft);color:var(--k2)}.risk.l{background:light-dark(#e6f5ee,#10251b);color:var(--ok)}
+
+/* portal phone */
+.phoneWrap{display:flex;justify-content:center;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.phone{width:250px;background:#0c0f15;border-radius:38px;padding:10px;box-shadow:0 30px 60px #0b122033}
+.phone .scr{background:#fff;color:#1b2230;border-radius:30px;overflow:hidden;height:500px;display:flex;flex-direction:column;font-size:13px}
+.phone .notch{height:26px;display:flex;justify-content:center;align-items:center}
+.phone .notch i{width:80px;height:20px;background:#0c0f15;border-radius:12px}
+.phone .ph{background:var(--slate);color:#fff;padding:14px 16px 18px}
+.phone .ph b{font:600 19px var(--serif);display:block;margin-top:4px}
+.phone .ph small{color:#b9c3d6}
+.steps{padding:14px 16px;display:grid;gap:0}
+.steps div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding-bottom:12px;position:relative}
+.steps div::before{content:"";position:absolute;left:8px;top:16px;bottom:-2px;width:2px;background:#e3e6ec}
+.steps div:last-child::before{display:none}
+.steps i{width:18px;height:18px;border-radius:50%;background:#e3e6ec;z-index:1}
+.steps i.d{background:var(--ok)}.steps i.n{background:var(--k);box-shadow:0 0 0 4px #fde1d4}
+.steps small{color:#6b7488;display:block}
+.msg{margin:auto 12px 14px;background:#f3f4f7;border-radius:14px;padding:10px 12px}
+.msg b{display:block;font-size:12.5px}
+.pay{margin:0 12px 14px;background:var(--k);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700}
+
+/* numbers */
+.nums{background:var(--slate);color:#fff}
+.nums .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.nums .grid div{border-top:2px solid #ffffff24;padding-top:18px}
+.nums .grid div:first-child{border-color:var(--k)}
+.nums b{display:block;font:500 clamp(44px,5vw,68px)/1 var(--serif)}
+.nums p{color:#b9c3d6;margin-top:10px;font-size:15.5px}
+.nums h2{color:#fff;max-width:20ch;margin-bottom:48px}
+.nums .fine{color:#8693ab;font-size:13px;margin-top:36px}
+@media(max-width:860px){.nums .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* integrations */
+.ints{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.ints div{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.ints i{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--ink)}
+.ints b{display:block;font-size:15px}
+.ints small{color:var(--mute);font-size:13px}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+.quotes figure{margin:0;border-radius:18px;padding:clamp(22px,3vw,36px);background:var(--soft);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.quotes figure.big{background:var(--kSoft);grid-row:span 2}
+.quotes blockquote{margin:0;font:500 clamp(20px,2vw,24px)/1.3 var(--serif)}
+.quotes figure.big blockquote{font-size:clamp(26px,3vw,36px);line-height:1.18}
+.quotes figcaption{display:flex;gap:12px;align-items:center;font-size:14.5px}
+.quotes figcaption i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px var(--sans);font-style:normal;flex:none}
+.quotes figcaption span{display:block;color:var(--mute)}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}.quotes figure.big{grid-row:auto}}
+
+/* security */
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.badges div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.badges b{display:block;font:600 19px var(--serif);margin-bottom:4px}
+.badges small{color:var(--mute);font-size:14px}
+@media(max-width:860px){.sec{grid-template-columns:1fr}}
+
+/* pricing */
+.pricing{background:var(--soft)}
+.toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin-top:24px}
+.toggle button{background:transparent;color:var(--mute);border-radius:99px;min-height:40px;font-size:15px}
+.toggle button[aria-pressed=true]{background:var(--slate);color:#fff}
+.toggle em{font-style:normal;color:var(--k2);font-size:13px;margin-left:4px}
+.toggle button[aria-pressed=true] em{color:#ffb595}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.plan.feat2{background:var(--slate);color:#fff;border-color:var(--slate);position:relative}
+.plan.feat2 .pm,.plan.feat2 li{color:#c9d2e3}
+.plan h3{font-size:26px}
+.plan .pm{color:var(--mute);font-size:15px}
+.price{font:500 52px/1 var(--serif)}
+.price small{font:500 15px var(--sans);color:var(--mute);margin-left:4px}
+.plan.feat2 .price small{color:#b9c3d6}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.plan li{display:flex;gap:10px}
+.plan li svg{flex:none;margin-top:4px}
+.plan .btn{margin-top:auto}
+.plan.feat2 .flag{position:absolute;top:-13px;left:28px;background:var(--k);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:17px;padding:16px 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 var(--sans);color:var(--k2);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:18px;max-width:62ch}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* cta + footer */
+.cta{background:var(--k);color:#fff;position:relative;overflow:hidden}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;position:relative}
+.cta h2{color:#fff;max-width:16ch}
+.cta p{color:#ffe7dc;margin-top:14px;font-size:18px}
+.cta form{display:grid;gap:10px;background:#ffffff1f;border-radius:16px;padding:20px}
+.cta input{font:500 16px var(--sans);min-height:48px;border-radius:10px;border:0;padding:0 14px;width:100%;background:#fff;color:#121722}
+.cta .btn{background:var(--slate);color:#fff}
+.cta .ok{font-weight:600;min-height:24px}
+.cta svg.bird{position:absolute;right:-60px;bottom:-80px;width:420px;opacity:.12}
+@media(max-width:860px){.cta .wrap{grid-template-columns:1fr}}
+footer{background:var(--slate);color:#b9c3d6;font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:32px}
+footer h5{color:#fff;font:600 15px var(--sans);margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:14px}
+.legal{border-top:1px solid #ffffff1a;margin-top:48px;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:13.5px;color:#8693ab}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+
+
+
+/* 3D flow scene */
+.rcol{display:flex;flex-direction:column;gap:20px;align-self:stretch;justify-content:space-between}
+.flow{position:relative;height:calc(330px*var(--k,1));min-height:220px}
+.stage{position:absolute;left:50%;top:54%;width:0;height:0;transform:scale(var(--k,1))}
+.plane{position:absolute;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg)}
+.plane *{transform-style:preserve-3d}
+.base{position:absolute;width:440px;height:240px;left:-220px;top:-120px;border-radius:18px;background:#1f2a40;box-shadow:0 0 0 1px #ffffff1f,0 0 60px #e8622c00;opacity:.18;transition:opacity 1s,box-shadow 1.2s,background 1s}
+.base svg{position:absolute;inset:0;width:100%;height:100%;transform:none}
+.base path{fill:none;stroke:#e8622c;stroke-width:3;stroke-dasharray:10 12;stroke-linecap:round;opacity:0;transition:opacity .8s;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-44}}
+.bl{position:absolute;left:16px;bottom:8px;display:flex;align-items:center;gap:6px;font:600 15px var(--serif);color:#fff;opacity:0;transition:opacity .8s}
+.ord .base{opacity:1;background:#223050;box-shadow:0 0 0 1px #e8622c66,0 0 70px #e8622c55}
+.ord .base path,.ord .bl{opacity:1}
+.cube{position:absolute;left:0;top:0;transition:transform 1.3s cubic-bezier(.65,0,.25,1);transition-delay:calc(var(--i)*90ms);transform:translate3d(var(--cx),var(--cy),var(--cz)) rotateZ(var(--cr)) rotateY(var(--ry))}
+.ord .cube{transform:translate3d(var(--ox),var(--oy),2px) rotateZ(0deg) rotateY(0deg)}
+.bob{animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
+@keyframes bob{50%{transform:translateZ(14px)}}
+.ord .bob{animation:none}
+.c{position:absolute;width:72px;height:72px;left:-36px;top:-36px}
+.f{position:absolute;inset:0;background:var(--sd);transition:background 1s;transition-delay:calc(var(--i)*90ms + .4s);border-radius:3px}
+.f.t{transform:translateZ(46px);background:var(--tp);display:grid;place-items:center;font:700 13px/1.1 var(--sans);color:#141b29;text-align:center;box-shadow:inset 0 0 0 1px #ffffff55}
+.f.fr{transform-origin:50% 100%;transform:rotateX(-90deg);height:46px;top:26px;filter:none;background:var(--sd2)}
+.f.bk{transform-origin:50% 0;transform:rotateX(90deg);height:46px}
+.f.rt{transform-origin:100% 50%;transform:rotateY(90deg);width:46px;left:26px}
+.f.lf{transform-origin:0 50%;transform:rotateY(-90deg);width:46px;background:var(--sd2)}
+.f.t i{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#d9433a;color:#fff;font:700 13px/22px var(--sans);font-style:normal;transition:opacity .4s,transform .4s}
+.f.t i.ok{background:#2f9e6e;opacity:0;transform:scale(.4)}
+.ord .f.t i{opacity:0;transform:scale(.4)}
+.ord .f.t i.ok{opacity:1;transform:none;transition-delay:calc(var(--i)*120ms + 1.4s)}
+.ord .f{--tp:#f6f3ee;--sd:#e8622c;--sd2:#c4501f}
+.fcap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:15px;color:#b9c3d6;height:24px}
+.fcap span{position:absolute;inset:0;transition:opacity .6s,transform .6s}
+.fcap .c2{opacity:0;transform:translateY(8px);color:#fff;font-weight:600}
+.ord .fcap .c1{opacity:0;transform:translateY(-8px)}
+.ord .fcap .c2{opacity:1;transform:none}
+@media(max-width:860px){.flow{height:calc(300px*var(--k,1))}}
+/* ---------- motion ---------- */
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--k);transform:scaleX(0);transform-origin:0 50%;z-index:30;pointer-events:none}
+header{transition:box-shadow .3s}
+header.sc{box-shadow:0 10px 30px #0006}
+.orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.orb.a{width:620px;height:620px;right:-140px;top:-220px;background:radial-gradient(circle,#34507f 0%,#34507f00 68%);animation:drift 18s ease-in-out infinite alternate}
+.orb.b{width:520px;height:520px;left:-180px;bottom:-160px;background:radial-gradient(circle,#6b331a 0%,#6b331a00 68%);animation:drift 22s ease-in-out infinite alternate-reverse}
+.gridbg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+@keyframes drift{to{transform:translate(-90px,70px) scale(1.15)}}
+.app{transform-origin:50% 0;transform:perspective(1400px) rotateX(var(--tilt,0deg)) scale(var(--sc,1));will-change:transform}
+html.an .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.an .rv.l{transform:translateX(-48px)}
+html.an .rv.r{transform:translateX(48px)}
+html.an .rv.s{transform:translateY(24px) scale(.94)}
+html.an .rv.in{opacity:1;transform:none}
+html.an .split .w{display:inline-block;opacity:0;transform:translateY(55%) rotate(3deg);transform-origin:0 100%;transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*65ms + .15s)}
+html.an .split.in .w{opacity:1;transform:none}
+.pane.on{animation:paneIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes paneIn{from{opacity:0;transform:translateY(14px)}}
+.pane.on tbody tr,.pane.on .kp div,.pane.on .entries div{animation:rowIn .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms + .1s)}
+.pane.on .ev{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0)*45ms + .15s)}
+.pane.on .barrow i{animation:grow 1s cubic-bezier(.2,.7,.2,1) both .25s}
+.pane.on .paper p{animation:rowIn .6s both;animation-delay:calc(var(--i,0)*180ms + .1s)}
+.pane.on .ai>*{animation:rowIn .5s both;animation-delay:calc(var(--i,0)*350ms + .3s)}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes grow{from{width:0}}
+.dl div{animation:rowIn .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+.lrow{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:56px;padding-right:56px;flex:none;animation:marq 32s linear infinite}
+.track span{flex:none}
+@keyframes marq{to{transform:translateX(-100%)}}
+.conf .q b::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--k);margin-left:2px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.phone{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.steps i.n{animation:ring 2s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 #e8622c88}100%{box-shadow:0 0 0 10px #e8622c00}}
+.nums .grid div{position:relative;border-top:2px solid #ffffff24!important}
+.nums .grid div::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--k);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + .2s)}
+.nums .grid div.in::before,html:not(.an) .nums .grid div::before{transform:scaleX(1)}
+html.an #plans .plan{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.an #plans .plan:nth-child(2){transition-delay:.12s}html.an #plans .plan:nth-child(3){transition-delay:.24s}
+html.an #plans.in .plan{opacity:1;transform:none}
+html.an #plans.in .plan.feat2{transform:translateY(-8px)}
+.sw .price{animation:flip .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes flip{from{opacity:0;transform:translateY(-14px)}}
+.plan,.ints div,.badges div,.quotes figure{transition:transform .35s,box-shadow .35s}
+.plan:hover,.ints div:hover,.badges div:hover{box-shadow:0 18px 40px #0b122022}
+.ints div:hover i{background:var(--k);color:#fff}
+.ints i{transition:background .3s,color .3s}
+.cta svg.bird{animation:soar 14s ease-in-out infinite alternate}
+@keyframes soar{to{transform:translate(-60px,-40px) rotate(-8deg)}}
+.btn.pri{position:relative;overflow:hidden}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite 2s}
+@keyframes shine{30%,100%{transform:translateX(120%)}}
+.btn:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.bob{animation:none!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.app{transform:none}.lrow{flex-wrap:wrap!important;justify-content:center!important;-webkit-mask-image:none;mask-image:none}.track{display:contents}.track[aria-hidden]{display:none}}
+</style>
+<script>if('IntersectionObserver'in window&&matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('an')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bird" viewBox="0 0 64 64">
+      <path d="M6 30c10-2 18-8 24-18 2 8 1 14-2 19l14-6c6-3 12-2 16 2-5 0-9 2-12 6l-8 9c-4 5-10 8-17 8l-9 8 2-10c-4-2-7-5-8-10l8-3c-3-1-6-3-8-5z" fill="currentColor"/>
+      <circle cx="47" cy="28" r="1.6" fill="#141b29"/>
+    </symbol>
+    <symbol id="chk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#e8622c" opacity=".14"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#e8622c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="prog"></div>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top"><svg style="color:#e8622c"><use href="#bird"/></svg>Kestrel</a>
+    <div class="links">
+      <a href="#product">Product</a>
+      <a href="#deadlines">Deadlines</a>
+      <a href="#billing">Billing</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="right">
+      <a class="in" href="#pricing">Sign in</a>
+      <a class="btn pri" href="#demo">Book a demo</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="orb a"></div><div class="orb b"></div><div class="gridbg"></div>
+  <div class="wrap">
+    <div class="heroTop">
+      <div>
+        <div class="pill"><span>New</span> Kestrel Draft now cites every source it reads</div>
+        <h1>Case management that keeps watch on every deadline.</h1>
+        <p class="lede">Kestrel brings matters, court-rule calendaring, time, billing and client communication into one fast workspace, so your firm spends its hours on the law, not on the admin around it.</p>
+        <div class="ctas">
+          <a class="btn pri" href="#demo">Book a 20-minute demo</a>
+          <a class="btn ghost" href="#pricing">Start a 14-day trial</a>
+        </div>
+      </div>
+      <div class="rcol">
+      <div class="flow" id="flow" aria-label="Animation: scattered legal tools come together into one Kestrel workflow" role="img">
+        <div class="stage"><div class="plane" id="plane">
+          <div class="base"><svg viewBox="0 0 440 240" preserveAspectRatio="none"><path id="fpath" d="M55 62 H385 V178 H55"/></svg><span class="bl"><svg width="18" height="18" style="color:#e8622c"><use href="#bird"/></svg>Kestrel</span></div>
+        </div></div>
+        <p class="fcap"><span class="c1">Eight tools, eleven logins, zero overview</span><span class="c2">One workflow. Every step on the matter.</span></p>
+      </div>
+      <div class="proof">
+        <div><b data-to="4800" data-suf="+">4,800+</b>firms in 38 states</div>
+        <div><b data-to="2.1" data-dec="1" data-suf="M">2.1M</b>deadlines calendared last year</div>
+        <div><b data-to="99.98" data-dec="2" data-suf="%">99.98%</b>uptime, trailing 12 months</div>
+      </div>
+      </div>
+    </div>
+
+    <div class="shot" id="product">
+      <div class="tabs" role="tablist" aria-label="Product views">
+        <button role="tab" aria-selected="true" data-p="matters">Matters</button>
+        <button role="tab" aria-selected="false" data-p="calendar">Calendar</button>
+        <button role="tab" aria-selected="false" data-p="time">Time &amp; billing</button>
+        <button role="tab" aria-selected="false" data-p="docs">Documents</button>
+      </div>
+      <div class="app">
+        <aside class="side">
+          <div class="ws"><i><svg width="16" height="16" style="color:#e8622c"><use href="#bird"/></svg></i>Harlow &amp; Reyes LLP</div>
+          <a href="#product" data-p="matters">Dashboard</a>
+          <a class="on" href="#product" data-p="matters">Matters <small>142</small></a>
+          <a href="#product" data-p="calendar">Calendar <small>9</small></a>
+          <a href="#product">Contacts</a>
+          <a href="#product" data-p="docs">Documents</a>
+          <a href="#product" data-p="time">Time entries</a>
+          <a href="#product" data-p="time">Billing <small>6</small></a>
+          <a href="#product">Trust accounting</a>
+          <div class="grp">Practice areas</div>
+          <a href="#product">Litigation</a>
+          <a href="#product">Employment</a>
+          <a href="#product">Real estate</a>
+        </aside>
+        <div class="main">
+          <div class="bar">
+            <div class="search">Search matters, clients, documents…</div>
+            <div class="av"><i style="background:#4a6fb0">MR</i><i style="background:#2f9e6e">JH</i><i style="background:#e8622c">AT</i></div>
+          </div>
+
+          <div class="pane on" data-pane="matters">
+            <h4>Good morning, Maya</h4>
+            <p class="sub">Tuesday · 3 deadlines this week · 2 invoices awaiting approval</p>
+            <div class="kp">
+              <div><small>Open matters</small><b data-to="142">142</b><em>+6 this month</em></div>
+              <div><small>Unbilled time</small><b data-to="84310" data-pre="$">$84,310</b><em>212.4 hrs</em></div>
+              <div><small>Collected, MTD</small><b data-to="211" data-pre="$" data-suf="k">$211k</b><em>+12% vs Nov</em></div>
+              <div><small>Trust balance</small><b data-to="1.42" data-dec="2" data-pre="$" data-suf="M">$1.42M</b><em>Reconciled</em></div>
+            </div>
+            <table class="m">
+              <thead><tr><th>Matter</th><th class="hideS">Client</th><th>Stage</th><th class="hideS">Lead</th><th>Next deadline</th></tr></thead>
+              <tbody id="mrows"></tbody>
+            </table>
+          </div>
+
+          <div class="pane" data-pane="calendar">
+            <h4>December</h4>
+            <p class="sub">Deadlines are calculated from court rules and update when a trigger date changes.</p>
+            <div class="cal" id="cal"></div>
+          </div>
+
+          <div class="pane" data-pane="time">
+            <h4>Time &amp; billing</h4>
+            <p class="sub">Timers follow you across matters. Entries roll straight into pre-bills.</p>
+            <div class="bill">
+              <div>
+                <div class="timer">
+                  <span class="rec">Recording</span>
+                  <div class="t" id="clock">01:12:08</div>
+                  <div>Okafor v. Brightline Logistics · Draft opposition to MSJ</div>
+                </div>
+                <div class="entries" id="entries"></div>
+              </div>
+              <div class="inv">
+                <b>Pre-bill · Okafor v. Brightline</b>
+                <p class="sub" style="margin:2px 0 10px">INV-2291 · Nov 1 to Nov 30</p>
+                <div class="barrow"><span style="width:56px">M. Reyes</span><i class="k" style="width:62%"></i>21.6h</div>
+                <div class="barrow"><span style="width:56px">J. Harlow</span><i style="width:34%"></i>11.8h</div>
+                <div class="barrow"><span style="width:56px">A. Tran</span><i style="width:22%"></i>7.4h</div>
+                <div class="row"><span>Fees</span><span>$18,935.00</span></div>
+                <div class="row"><span>Expenses</span><span>$1,240.18</span></div>
+                <div class="row"><span>Trust applied</span><span>−$5,000.00</span></div>
+                <div class="row tot"><span>Balance due</span><span>$15,175.18</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane" data-pane="docs">
+            <h4>Documents</h4>
+            <p class="sub">Okafor v. Brightline › Pleadings › Opposition to Motion for Summary Judgment, v4</p>
+            <div class="doc">
+              <div class="paper">
+                <h5>PLAINTIFF'S OPPOSITION TO DEFENDANT'S MOTION FOR SUMMARY JUDGMENT</h5>
+                <p>Defendant asks the Court to resolve a disputed question of fact on a cold record. <mark>Summary judgment is proper only where there is no genuine dispute as to any material fact</mark>, and the deposition testimony of Defendant's own dispatcher creates exactly such a dispute.</p>
+                <p style="margin-top:10px">As set out below, the shift logs produced on October 14 contradict the declaration on which the motion rests…</p>
+              </div>
+              <div class="ai">
+                <b>Kestrel Draft</b>
+                <div class="q">Find every place the dispatcher's testimony conflicts with the Oct 14 shift logs.</div>
+                <div>Found 3 conflicts. The strongest: the dispatcher testified the route was reassigned at 6:40 a.m., but the log shows the reassignment at 9:15 a.m.
+                  <div><span class="cite">Dep. Tr. 48:3–17</span><span class="cite">BRT-004412</span></div>
+                </div>
+                <div>Insert as a paragraph in Section II.B?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos">
+  <p>Trusted by litigation boutiques, regional firms and in-house legal teams</p>
+  <div class="lrow">
+    <div class="track"><span>Harlow &amp; Reyes</span><span>BRANNOCK LAW</span><span>Whitfield Ames</span>
+    <span>Okonjo Partners</span><span>CASTILLO PIERCE</span><span>Lindqvist &amp; Moore</span></div><div class="track" aria-hidden="true"><span>Harlow &amp; Reyes</span><span>BRANNOCK LAW</span><span>Whitfield Ames</span>
+    <span>Okonjo Partners</span><span>CASTILLO PIERCE</span><span>Lindqvist &amp; Moore</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="secHead">
+      <h2>Built for the way a matter actually moves.</h2>
+      <p class="lede">From intake to final invoice, every piece of a case lives on one record. Nothing gets copied between systems, and nothing slips between people.</p>
+    </div>
+
+    <div class="feat" id="deadlines">
+      <div class="txt">
+        <span class="tag">Court-rules calendaring</span>
+        <h3 style="margin-top:10px;font-size:clamp(26px,2.6vw,34px)">Enter one date.<br>Kestrel calendars the rest.</h3>
+        <p>Pick a trigger event and Kestrel computes every dependent deadline from federal and state rules, skips court holidays, and reschedules the whole chain if the trigger moves. Each date links back to the rule it came from.</p>
+        <ul>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Rule sets for federal courts and all 50 states</li>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Two-person sign-off on critical dates</li>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Syncs to Outlook and Google calendars</li>
+        </ul>
+      </div>
+      <div class="calc">
+        <div class="in">
+          <label for="trig">Trigger event
+            <select id="trig">
+              <option value="svc">Complaint served</option>
+              <option value="msj">Motion for summary judgment filed</option>
+              <option value="jud">Judgment entered</option>
+            </select>
+          </label>
+          <label for="tdate">Trigger date
+            <input type="date" id="tdate" value="2027-01-11">
+          </label>
+        </div>
+        <div class="dl" id="dl"></div>
+      </div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <span class="tag">Intake &amp; conflicts</span>
+        <h3 style="margin-top:10px;font-size:clamp(26px,2.6vw,34px)">Clear conflicts before the first call ends.</h3>
+        <p>Kestrel searches every party, alias, related entity and past matter as you type a new intake, then routes anything risky to your conflicts partner with the full history attached.</p>
+        <ul>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Fuzzy matching on names, entities and spellings</li>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Custom intake forms with e-signed engagement letters</li>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Full audit trail for every waiver</li>
+        </ul>
+      </div>
+      <div class="panel conf">
+        <div class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><b data-type="Brightline Logistic">Brightline Logistic</b><span style="color:var(--mute)">· new intake</span></div>
+        <div class="hit"><i style="background:#e8622c">BL</i><div><b>Brightline Logistics, Inc.</b><small>Adverse party · Okafor v. Brightline · open</small></div><span class="risk h">Conflict</span></div>
+        <div class="hit"><i style="background:#4a6fb0">BH</i><div><b>Brightline Holdings LLC</b><small>Parent entity · former client, closed 2021</small></div><span class="risk h">Review</span></div>
+        <div class="hit"><i style="background:#2f9e6e">BF</i><div><b>Brightfield Freight Co.</b><small>Name similarity only · no relationship</small></div><span class="risk l">Clear</span></div>
+      </div>
+    </div>
+
+    <div class="feat" id="billing">
+      <div class="txt">
+        <span class="tag">Client portal</span>
+        <h3 style="margin-top:10px;font-size:clamp(26px,2.6vw,34px)">Clients see progress, not silence.</h3>
+        <p>A branded portal shows each client where their matter stands, shares documents securely, and takes card or ACH payment against invoices or into trust, with three-way reconciliation done for you.</p>
+        <ul>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Encrypted messaging that stays on the matter</li>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Trust-compliant payments and automatic receipts</li>
+          <li><svg width="20" height="20"><use href="#chk"/></svg>Your logo, your colours, your domain</li>
+        </ul>
+      </div>
+      <div class="panel phoneWrap">
+        <div class="phone">
+          <div class="scr">
+            <div class="notch"><i></i></div>
+            <div class="ph"><small>Harlow &amp; Reyes LLP</small><b>Your employment claim</b><small>Matter 2024-0187</small></div>
+            <div class="steps">
+              <div><i class="d"></i><span><b>Complaint filed</b><small>Sep 3</small></span></div>
+              <div><i class="d"></i><span><b>Discovery complete</b><small>Nov 22</small></span></div>
+              <div><i class="n"></i><span><b>Mediation</b><small>Jan 14 · 10:00 a.m.</small></span></div>
+              <div><i></i><span><b>Trial readiness</b><small>Mar 2027</small></span></div>
+            </div>
+            <div class="msg"><b>Maya Reyes</b>I've uploaded the mediation brief for you to review before Thursday.</div>
+            <div class="pay">Pay invoice · $2,480.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band nums">
+  <div class="wrap">
+    <h2>Firms that switch get a day a week back.</h2>
+    <div class="grid">
+      <div><b data-to="6.2" data-dec="1" data-suf=" hrs">6.2 hrs</b><p>saved per attorney each week on admin and calendaring</p></div>
+      <div><b data-to="31" data-suf="%">31%</b><p>more billable time captured with passive timers</p></div>
+      <div><b data-to="18" data-suf=" days">18 days</b><p>faster average collection with portal payments</p></div>
+      <div><b>0</b><p>missed court-rule deadlines among audited customers</p></div>
+    </div>
+    <p class="fine">Figures from Kestrel's 2026 customer survey of 612 firms.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="secHead">
+      <h2>Fits the tools your firm already runs on.</h2>
+      <p class="lede">Two-way sync with email, calendars, accounting and document storage, plus an open API for everything else.</p>
+    </div>
+    <div class="ints" id="ints"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="quotes">
+      <figure class="big">
+        <blockquote>"We moved twelve attorneys and nine years of matters over a weekend. On Monday nobody asked where anything was, which is the highest praise I know how to give software."</blockquote>
+        <figcaption><i style="background:#141b29">DW</i><div><b>Dana Whitfield</b><span>Managing partner, Whitfield Ames</span></div></figcaption>
+      </figure>
+      <figure>
+        <blockquote>"The deadline chain recalculating itself when the court moved our hearing saved my paralegal an entire afternoon."</blockquote>
+        <figcaption><i style="background:#4a6fb0">RC</i><div><b>Rafael Castillo</b><span>Partner, Castillo Pierce</span></div></figcaption>
+      </figure>
+      <figure>
+        <blockquote>"Our clients pay faster because they finally understand what they're paying for."</blockquote>
+        <figcaption><i style="background:#2f9e6e">NO</i><div><b>Nkem Okonjo</b><span>Founder, Okonjo Partners</span></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="security" style="background:var(--soft)">
+  <div class="wrap sec">
+    <div>
+      <span class="tag">Security &amp; compliance</span>
+      <h2 style="margin-top:12px">Privilege deserves more than a password.</h2>
+      <p class="lede" style="margin-top:18px">Client data is encrypted at rest and in transit, isolated per firm, and never used to train models. Kestrel Draft runs on dedicated infrastructure with zero data retention.</p>
+    </div>
+    <div class="badges">
+      <div><b>SOC 2 Type II</b><small>Audited annually by an independent firm</small></div>
+      <div><b>AES-256 encryption</b><small>At rest, with per-firm keys and TLS 1.3 in transit</small></div>
+      <div><b>IOLTA-ready</b><small>Three-way trust reconciliation and ledger audit trail</small></div>
+      <div><b>SSO and SCIM</b><small>Okta, Entra ID and Google Workspace, plus enforced MFA</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pricing" id="pricing" style="background:var(--bg)">
+  <div class="wrap">
+    <div style="text-align:center">
+      <h2>Simple pricing, per attorney.</h2>
+      <p class="lede" style="margin:16px auto 0">Paralegals and staff are always free. Every plan includes migration help and US-based support.</p>
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button id="mo" aria-pressed="false">Monthly</button>
+        <button id="yr" aria-pressed="true">Annual <em>save 20%</em></button>
+      </div>
+    </div>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap faq">
+    <div>
+      <h2>Questions firms ask us.</h2>
+      <p class="lede" style="margin-top:16px">Still deciding? A Kestrel specialist who used to run a firm's operations will walk you through it.</p>
+    </div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band cta" id="demo">
+  <svg class="bird" aria-hidden="true"><use href="#bird"/></svg>
+  <div class="wrap">
+    <div>
+      <h2>See your own caseload in Kestrel this week.</h2>
+      <p>Send us a sample export and we'll load it into a private demo workspace before the call.</p>
+    </div>
+    <form id="df" novalidate>
+      <input id="dname" type="text" placeholder="Full name" aria-label="Full name" autocomplete="name">
+      <input id="demail" type="email" placeholder="Work email" aria-label="Work email" autocomplete="email">
+      <input id="dfirm" type="text" placeholder="Firm name and size" aria-label="Firm name and size">
+      <button class="btn" type="submit">Book my demo</button>
+      <div class="ok" id="dok" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><svg style="color:#e8622c"><use href="#bird"/></svg>Kestrel</a>
+        <p style="max-width:34ch">Case management for firms that would rather practise law than chase paperwork.</p>
+      </div>
+      <div><h5>Product</h5><ul><li><a href="#product">Matters</a></li><li><a href="#deadlines">Calendaring</a></li><li><a href="#billing">Billing &amp; trust</a></li><li><a href="#product">Kestrel Draft</a></li></ul></div>
+      <div><h5>Solutions</h5><ul><li><a href="#top">Litigation</a></li><li><a href="#top">Personal injury</a></li><li><a href="#top">Employment</a></li><li><a href="#top">In-house teams</a></li></ul></div>
+      <div><h5>Resources</h5><ul><li><a href="#faq">Help centre</a></li><li><a href="#top">Rules library</a></li><li><a href="#top">API docs</a></li><li><a href="#top">Webinars</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#top">About</a></li><li><a href="#top">Careers</a></li><li><a href="#security">Trust centre</a></li><li><a href="#demo">Contact</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Kestrel Legal Technologies, Inc.</span>
+      <span>Kestrel is not a law firm and does not provide legal advice.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const chk='<svg width="20" height="20"><use href="#chk"/></svg>';
+
+/* matters table */
+const M=[
+ ['Okafor v. Brightline Logistics','Okafor, Daniel','Discovery','a','M. Reyes','Dec 18 · Opp. to MSJ',1],
+ ['In re Estate of Pell','Pell Family Trust','Probate','c','J. Harlow','Dec 22 · Inventory due',0],
+ ['Marsh Ridge HOA v. Coleman','Marsh Ridge HOA','Pleadings','b','A. Tran','Dec 17 · Answer due',1],
+ ['Vance Robotics, Series B','Vance Robotics Inc.','Transactional','d','J. Harlow','Jan 6 · Closing',0],
+ ['Delgado v. Summit Health','Delgado, Rosa','Mediation','c','M. Reyes','Jan 14 · Mediation',0],
+ ['Ferris Lease Dispute','Ferris Holdings','Intake','d','A. Tran','Dec 20 · Conflicts sign-off',0]];
+$('#mrows').innerHTML=M.map((r,i)=>`<tr style="--i:${i}"><td><b>${r[0]}</b></td><td class="hideS">${r[1]}</td><td><span class="st ${r[3]}">${r[2]}</span></td><td class="hideS">${r[4]}</td><td class="${r[6]?'due':''}">${r[5]}</td></tr>`).join('');
+
+/* calendar: December 2026 starts Tuesday */
+const evs={1:[['b','Status conf. · Pell']],4:[['g','Depo · Okafor']],8:[['b','Client call · Vance']],10:[['r','Disclosures due']],14:[['g','Depo · Delgado']],15:[['b','Team sync']],17:[['r','Answer due · Marsh']],18:[['r','Opp. to MSJ due']],21:[['g','Hearing · Pell']],22:[['r','Inventory due']],29:[['b','Year-end trust recon']],30:[['r','Reply brief due']]};
+let ei=0;let cal=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="h">${d}</div>`).join('');
+for(let i=0;i<2;i++)cal+=`<div class="x">${29+i}</div>`;
+for(let d=1;d<=31;d++)cal+=`<div>${d}${(evs[d]||[]).map(e=>`<span class="ev ${e[0]}" style="--i:${ei++}">${e[1]}</span>`).join('')}</div>`;
+for(let i=1;i<=2;i++)cal+=`<div class="x">${i}</div>`;
+$('#cal').innerHTML=cal;
+
+/* time entries + ticking clock */
+const E=[['Review shift logs BRT-004410–4460','1.8h'],['Call with D. Okafor re: mediation','0.4h'],['Research: spoliation standard, 9th Cir.','2.3h'],['Revise Section II.B','1.1h']];
+$('#entries').innerHTML=E.map((e,i)=>`<div style="--i:${i}"><span>${e[0]}</span><b>${e[1]}</b></div>`).join('');
+let secs=4328;const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{secs++;$('#clock').textContent=`${pad(secs/3600|0)}:${pad((secs%3600)/60|0)}:${pad(secs%60)}`};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(tick,1000);
+
+/* tabs */
+const tabs=$$('.tabs button');
+const sl=$$('.side a[data-p]'),pick={matters:'Matters',calendar:'Calendar',time:'Time entries',docs:'Documents'};
+const show=p=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));ti=tabs.findIndex(b=>b.dataset.p===p);sl.forEach(a=>a.classList.toggle('on',a.firstChild.textContent.trim()===pick[p]));$$('.pane').forEach(x=>{const on=x.dataset.pane===p;x.classList.toggle('on',on);if(on&&window.kCount)x.querySelectorAll('[data-to]').forEach(kCount)})};
+let ti=0,auto=null;
+tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.p);stop()}));
+sl.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.p);stop()}));
+const stop=()=>{clearInterval(auto);auto=null};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)auto=setInterval(()=>{ti=(ti+1)%tabs.length;show(tabs[ti].dataset.p)},5500);
+
+/* deadline calculator */
+const R={
+ svc:[[21,'Answer or Rule 12 motion due','FRCP 12(a)(1)(A)',1],[35,'Notice of removal window closes','28 U.S.C. § 1446(b)',0],[90,'Rule 26(f) conference, latest','FRCP 26(f)(1)',0],[104,'Initial disclosures due','FRCP 26(a)(1)(C)',0]],
+ msj:[[21,'Opposition due','L.R. 7-3',1],[28,'Reply due','L.R. 7-3',0],[35,'Earliest hearing date','L.R. 7-2',0]],
+ jud:[[28,'Motion for new trial due','FRCP 59(b)',1],[28,'Motion to alter judgment due','FRCP 59(e)',0],[30,'Notice of appeal due','FRAP 4(a)(1)(A)',1],[30,'Stay of enforcement lifts','FRCP 62(a)',0]]};
+const hol=['2027-01-18','2027-02-15','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2026-12-25','2027-01-01'];
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const roll=d=>{let n=0;while(d.getDay()===0||d.getDay()===6||hol.includes(iso(d))){d.setDate(d.getDate()+1);n++}return n};
+const calc=()=>{
+  const v=$('#tdate').value;if(!v)return;
+  const [y,m,dd]=v.split('-').map(Number);
+  $('#dl').innerHTML=R[$('#trig').value].map((r,i)=>{
+    const d=new Date(y,m-1,dd+r[0]);const moved=roll(d);
+    const lbl=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    return `<div class="${r[3]?'hot':''}" style="--i:${i}"><time>${lbl}</time><span>${r[1]}<small><br>${r[0]} days${moved?', rolled past weekend or holiday':''}</small></span><span class="rule">${r[2]}</span></div>`}).join('');
+};
+$('#trig').addEventListener('change',calc);$('#tdate').addEventListener('input',calc);calc();
+
+/* integrations */
+const I=[['Email','Outlook and Gmail filing','M3 6h18v12H3zM3 6l9 7 9-7'],['Calendar','Two-way deadline sync','M4 5h16v15H4zM4 10h16M9 3v4M15 3v4'],['Accounting','QuickBooks and Xero','M4 20V10M10 20V4M16 20v-7M22 20H2'],['Payments','Card, ACH and trust deposits','M2 7h20v11H2zM2 11h20'],['E-signature','Engagement letters and settlements','M3 17c3-1 4-8 7-8s1 7 4 7 3-3 7-3M3 21h18'],['Document storage','SharePoint, Box and Drive','M3 7h7l2 2h9v10H3z'],['Court e-filing','Federal and 24 state systems','M12 3l9 5H3zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18'],['Open API','REST and webhooks','M8 7l-5 5 5 5M16 7l5 5-5 5']];
+$('#ints').innerHTML=I.map(i=>`<div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${i[2]}"/></svg></i><span><b>${i[0]}</b><small>${i[1]}</small></span></div>`).join('');
+
+/* pricing */
+const P=[
+ ['Solo','For independent practitioners getting organised.',49,39,['Unlimited matters and contacts','Court-rules calendaring, 1 jurisdiction','Time tracking and invoicing','Client portal with card payments'],'Start free trial',0],
+ ['Firm','For growing firms that bill by the hour.',89,71,['Everything in Solo','All jurisdictions and rule sets','Trust accounting and 3-way reconciliation','Conflict checks and custom intake','Kestrel Draft, 200 requests per user'],'Start free trial',1],
+ ['Enterprise','For multi-office firms and in-house teams.',0,0,['Everything in Firm','SSO, SCIM and audit exports','Unlimited Kestrel Draft','Dedicated success manager','Custom data residency'],'Talk to sales',0]];
+let annual=true;
+const renderP=()=>{
+  $('#plans').innerHTML=P.map(p=>`<div class="plan ${p[6]?'feat2':''}">${p[6]?'<span class="flag">Most popular</span>':''}
+   <div><h3>${p[0]}</h3><p class="pm">${p[1]}</p></div>
+   <div class="price">${p[2]?'$'+(annual?p[3]:p[2])+'<small>per attorney / month</small>':'Custom'}</div>
+   <ul>${p[4].map(f=>`<li>${chk}${f}</li>`).join('')}</ul>
+   <a class="btn ${p[6]?'pri':'ghost'}" href="#demo">${p[5]}</a></div>`).join('');
+  $('#mo').setAttribute('aria-pressed',!annual);$('#yr').setAttribute('aria-pressed',annual);
+};
+const swp=()=>{const p=$('#plans');p.classList.remove('sw');void p.offsetWidth;p.classList.add('sw')};
+$('#mo').addEventListener('click',()=>{annual=false;renderP();swp()});
+$('#yr').addEventListener('click',()=>{annual=true;renderP();swp()});
+renderP();
+
+/* faq */
+const F=[['How long does migration take?','Most firms under 25 attorneys are fully live within two weeks. Our team maps your existing matters, contacts, documents, time entries and trust ledgers, then runs a parallel check before you switch.'],['Is Kestrel compliant with trust accounting rules?','Kestrel keeps separate client ledgers, blocks overdrafts, and produces three-way reconciliation reports that follow ABA Model Rule 1.15 guidance and the major state bar requirements.'],['Does Kestrel Draft train on our documents?','No. Your documents are never used to train any model. Draft runs with zero data retention, and every answer cites the page or Bates number it relied on.'],['Can we keep our existing document system?','Yes. Kestrel can store files itself or link to SharePoint, Box or Google Drive while keeping every file attached to its matter.'],['What does support look like?','US-based support by chat, phone and email from 7 a.m. to 9 p.m. Eastern, with a 15-minute median first response. Enterprise plans add a named success manager.']];
+$('#faq').innerHTML=F.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* demo form */
+$('#df').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#dname').value.trim(),m=$('#demail').value.trim();
+  const out=$('#dok');
+  if(!n||!/.+@.+\..+/.test(m)){out.textContent='Add your name and a work email to continue.';return}
+  out.textContent=`Thanks, ${n.split(' ')[0]}. This is a demo site, so no request was sent.`;
+});
+
+/* 3D flow scene */
+{
+const B=[['Email','#7f9cc9','#4a6fb0','#3a5a94'],['Sheets','#8fd1b1','#2f9e6e','#237a55'],['Calendar','#9fd4dc','#2a8a9a','#1f6c78'],['Sticky notes','#f2d27a','#d9a92a','#b58a1c'],['Billing','#f0a3a0','#c94c4c','#a33a3a'],['Docs','#c3c9d4','#7a8599','#5f697b'],['Trust ledger','#a9cdb4','#3d6b4f','#2f553e'],['Calls','#e8b88f','#b0703a','#8f5a2d']];
+const C=[[-150,-95,90,-28,14],[60,-125,30,22,-10],[160,-20,110,-14,18],[-30,15,140,35,-16],[-170,75,40,18,10],[25,120,90,-30,-12],[150,105,50,26,14],[-80,-160,50,-8,20]];
+const O=[[-165,-58],[-55,-58],[55,-58],[165,-58],[165,58],[55,58],[-55,58],[-165,58]];
+const plane=document.getElementById('plane');
+plane.insertAdjacentHTML('beforeend',B.map((b,i)=>{const c=C[i],o=O[i];
+  return `<div class="cube" style="--i:${i};--cx:${c[0]}px;--cy:${c[1]}px;--cz:${c[2]}px;--cr:${c[3]}deg;--ry:${c[4]}deg;--ox:${o[0]}px;--oy:${o[1]}px"><div class="bob"><div class="c" style="--tp:${b[1]};--sd:${b[2]};--sd2:${b[3]}">
+  <div class="f bk"></div><div class="f lf"></div><div class="f rt"></div><div class="f fr"></div><div class="f t">${b[0]}<i>!</i><i class="ok">✓</i></div></div></div></div>`}).join(''));
+const flow=document.getElementById('flow');
+const fit=()=>flow.style.setProperty('--k',Math.min(1,flow.clientWidth/540).toFixed(3));
+const fro=new ResizeObserver(fit);fro.observe(flow);fit();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)flow.classList.add('ord');
+else{let on=false;const loop=()=>{on=!on;flow.classList.toggle('ord',on);setTimeout(loop,on?5200:3600)};setTimeout(loop,1800)}
+}
+/* ---------- motion ---------- */
+$$('.kp div').forEach((d,i)=>d.style.setProperty('--i',i));
+$$('.paper p').forEach((d,i)=>d.style.setProperty('--i',i));
+$$('.ai>*').forEach((d,i)=>d.style.setProperty('--i',i));
+const anim=document.documentElement.classList.contains('an');
+const ease=t=>1-(1-t)**3;
+const kCount=window.kCount=el=>{
+  if(!anim)return;
+  const to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now(),dur=1600;
+  const f=v=>pre+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  const step=now=>{const t=Math.min(1,(now-t0)/dur);el.textContent=f(to*ease(t));if(t<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+};
+const typeIt=el=>{
+  if(!anim)return;
+  const txt=el.dataset.type;let n=0;el.textContent='';
+  const id=setInterval(()=>{el.textContent=txt.slice(0,++n);if(n>=txt.length)clearInterval(id)},70);
+};
+if(anim){
+  const h=$('.hero h1');
+  h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+  h.classList.add('split');
+  const G=[
+   ['.hero .pill,.hero .lede,.hero .ctas','',.1,.15],
+   ['.hero .proof>div','',.55,.12],
+   ['.shot','s',.5,0],
+   ['.secHead>*','',0,.12],
+   ['.feat:not(.rev)>.txt,.feat.rev>:not(.txt)','l',0,0],
+   ['.feat.rev>.txt,.feat:not(.rev)>:not(.txt)','r',.1,0],
+   ['.feat li','',.3,.08],
+   ['.conf>*','',.2,.35],
+   ['.nums h2','',0,0],
+   ['.nums .grid>div','',.1,.12],
+   ['.nums .fine','',.5,0],
+   ['.ints>div','s',0,.05],
+   ['.quotes figure','',0,.14],
+   ['.sec>div:first-child','l',0,0],
+   ['.badges>div','s',.1,.1],
+   ['#pricing .wrap>div:first-child','',0,0],
+   ['.faq>div:first-child','l',0,0],
+   ['#faq details','',.1,.07],
+   ['.cta .wrap>*','',0,.15],
+   ['.fgrid>div','',0,.07]];
+  const els=[];
+  G.forEach(([sel,v,base,stp])=>{
+    const ix=new Map();
+    $$(sel).forEach(el=>{
+      const k=el.parentElement,i=ix.get(k)||0;ix.set(k,i+1);
+      el.classList.add('rv');if(v)el.classList.add(v);
+      el.style.setProperty('--d',(base+stp*i).toFixed(2)+'s');els.push(el);
+    });
+  });
+  els.push(h,$('#plans'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;el.classList.add('in');io.unobserve(el);
+    const d=parseFloat(el.style.getPropertyValue('--d'))||0;
+    setTimeout(()=>{
+      el.querySelectorAll('[data-to]').forEach(c=>{if(!c.closest('.pane:not(.on)'))kCount(c)});
+      el.querySelectorAll('[data-type]').forEach(typeIt);
+    },d*1000+150);
+  }),{rootMargin:'0px 0px -8% 0px',threshold:0});
+  els.forEach(el=>io.observe(el));
+}
+/* scroll: progress bar, header shadow, mockup tilt */
+const prog=$('#prog'),hdr=$('header'),app=$('.app');
+let tk=false;
+const onScroll=()=>{
+  tk=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  hdr.classList.toggle('sc',scrollY>10);
+  if(anim){
+    const r=app.getBoundingClientRect(),p=Math.min(1,Math.max(0,(r.top-innerHeight*.12)/(innerHeight*.75)));
+    app.style.setProperty('--tilt',(p*18).toFixed(2)+'deg');
+    app.style.setProperty('--sc',(.93+.07*(1-p)).toFixed(3));
+  }
+};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+}
+</script>
+</body>
+</html>
